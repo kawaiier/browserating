@@ -75,3 +75,8 @@ skills-lock.json
 /test-results/
 /playwright-report/
 /e2e/.failure-data/
+/dist/
+.vinext/
+.cloudflare/
+
+.wrangler/

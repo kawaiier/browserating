@@ -1,15 +1,14 @@
 import { dirname } from 'path';
 import { fileURLToPath } from 'url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const projectRoot = dirname(fileURLToPath(import.meta.url));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Resolve metadata before streaming so canonical and robots directives stay in the head.
   htmlLimitedBots: /.*/,
   turbopack: {
-    root: __dirname,
+    root: projectRoot,
   },
   images: {
     remotePatterns: [

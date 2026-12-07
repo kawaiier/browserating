@@ -1,19 +1,34 @@
 import { promises as fs } from 'fs';
 import path from 'path';
 import { cache } from 'react';
+import bundledBrowsers from '../../public/data/browsers.json' with { type: 'json' };
+import bundledAndroid from '../../public/data/android.json' with { type: 'json' };
+import bundledMacosIntel from '../../public/data/macos-intel.json' with { type: 'json' };
+import bundledMacosArm from '../../public/data/macos-arm.json' with { type: 'json' };
+import bundledWindows from '../../public/data/windows.json' with { type: 'json' };
+import bundledIpad from '../../public/data/ipad.json' with { type: 'json' };
 
 import { mergeBrowserData } from './mergeBrowserData';
+
+const bundledData = {
+  'browsers.json': bundledBrowsers,
+  'android.json': bundledAndroid,
+  'macos-intel.json': bundledMacosIntel,
+  'macos-arm.json': bundledMacosArm,
+  'windows.json': bundledWindows,
+  'ipad.json': bundledIpad,
+};
 
 // cache() dedupes reads within one server request (metadata + page + helpers).
 // Data ships with each deployment, so there is no cross-request cache to invalidate.
 export const getBrowsersServer = cache(async function getBrowsersServer() {
   // BENCHMARK_DATA_DIR lets the failure smoke test point one server at a breakable copy.
-  const dataDir = process.env.BENCHMARK_DATA_DIR || path.join(process.cwd(), 'public', 'data');
+  const dataDir = process.env.BENCHMARK_DATA_DIR;
 
   const readFile = async (filename) => {
-    const filePath = path.join(dataDir, filename);
-    const content = await fs.readFile(filePath, 'utf8');
-    const data = JSON.parse(content);
+    const data = dataDir
+      ? JSON.parse(await fs.readFile(path.join(dataDir, filename), 'utf8'))
+      : bundledData[filename];
     const isCatalog = filename === 'browsers.json';
     if (
       !Array.isArray(data) ||

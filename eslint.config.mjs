@@ -37,7 +37,7 @@ function withAddGlobals(parser) {
 
 const configs = Array.isArray(nextConfigs) ? nextConfigs : [nextConfigs];
 
-export default configs.map((config) => {
+const normalizedConfigs = configs.map((config) => {
   let updated = config;
 
   if (updated.languageOptions?.parser?.meta?.name === "eslint-config-next/parser") {
@@ -60,3 +60,10 @@ export default configs.map((config) => {
 
   return updated;
 });
+
+const eslintConfigs = [
+  { ignores: ["dist/**", ".vinext/**", ".cloudflare/**", ".wrangler/**"] },
+  ...normalizedConfigs,
+];
+
+export default eslintConfigs;
