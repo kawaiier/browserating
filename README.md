@@ -36,7 +36,7 @@
 - **Icons**: Lucide React
 - **Analytics**: Vercel Analytics, Counter.dev
 - **Data Storage**: JSON files
-- **Deployment**: Vercel
+- **Deployment**: Cloudflare Workers
 - **Development Tools**: Bun, ESLint 10, Prettier 3, Husky 9, lint-staged, commitlint
 
 ## 📋 Prerequisites
@@ -69,6 +69,16 @@ Before running this project, make sure you have:
    ```
 
 4. **Open your browser** and visit [http://localhost:3000](http://localhost:3000) to see the application.
+
+## Deploying to Cloudflare
+
+Cloudflare Workers Builds deploys the `deploy/cloudflare` branch to the existing
+BrowseRating Worker. The public domain and its `www` redirect are managed in
+Cloudflare, not in the build.
+
+- Build: `bun run validate:data && bun run build:vinext`
+- Deploy: `bun run wrangler deploy --config dist/server/wrangler.json`
+- Test locally without publishing: run the build, then use the deploy command with `--dry-run`.
 
 ## 📊 Usage
 
