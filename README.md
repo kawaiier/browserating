@@ -72,7 +72,7 @@ Before running this project, make sure you have:
 
 ## Deploying to Cloudflare
 
-Cloudflare Workers Builds deploys the `deploy/cloudflare` branch to the existing
+Cloudflare Workers Builds deploys the `main` branch to the existing
 BrowseRating Worker. The public domain and its `www` redirect are managed in
 Cloudflare, not in the build.
 
